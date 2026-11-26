@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* Tokens do manual de marca glim. Nunca #000 nem #fff. A agenda pública troca --acento/--fundo/--texto pelas cores do salão. */
+:root {
+  --fundo: #f5f0eb;
+  --fundo-alt: #ebe4da;
+  --texto: #1c1a18;
+  --texto-suave: #6e675f;
+  --linha: #d8cfc4;
+  --acento: #c27d2b;
+  --acento-texto: #9a5e17;
+  --sobre-acento: #f5f0eb;
+}
+
+@theme inline {
+  --color-fundo: var(--fundo);
+  --color-fundo-alt: var(--fundo-alt);
+  --color-texto: var(--texto);
+  --color-suave: var(--texto-suave);
+  --color-linha: var(--linha);
+  --color-acento: var(--acento);
+  --color-acento-texto: var(--acento-texto);
+  --color-sobre-acento: var(--sobre-acento);
+  --font-sans: "Inter Tight", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html { color-scheme: light; }
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--font-sans);
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--acento-texto); outline-offset: 2px; }
+
+/* Faceta: corte de 45° no canto superior direito, só em botões primários. */
+.faceta { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); }
+
+.rotulo { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--texto-suave); }
+.campo { height: 2.75rem; border: 1px solid var(--linha); background: color-mix(in srgb, var(--fundo) 60%, white 40%); padding: 0 0.75rem; color: var(--texto); border-radius: 2px; width: 100%; }
+select.campo { padding-right: 2rem; }
